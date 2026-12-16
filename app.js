@@ -485,6 +485,30 @@ contactDialog.addEventListener("click", event => {
   if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) contactDialog.close();
 });
 
+const fullscreenToggle = $("fullscreen-toggle");
+const fullscreenStatus = $("fullscreen-status");
+const installedApp = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+
+if (document.fullscreenEnabled && !installedApp) {
+  fullscreenToggle.hidden = false;
+  fullscreenToggle.addEventListener("click", async () => {
+    fullscreenStatus.hidden = true;
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreenStatus.textContent = "Браузер не включил полный экран. Попробуйте снова или установите сайт как приложение.";
+      fullscreenStatus.hidden = false;
+    }
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const label = document.fullscreenElement ? "Выйти из полноэкранного режима" : "На весь экран";
+    fullscreenToggle.setAttribute("aria-label", label);
+    fullscreenToggle.title = label;
+    fullscreenStatus.hidden = true;
+  });
+}
+
 renderControls();
 renderPreview(selected());
 renderCatalog();
