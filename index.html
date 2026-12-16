@@ -6,15 +6,15 @@
   <meta name="theme-color" content="#f6f1e7">
   <meta name="description" content="Выберите готовый эскиз декора, настройте размеры и скачайте предварительную смету.">
   <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="styles.css?v=20261216-home">
+  <link rel="stylesheet" href="styles.css?v=20261216-guide">
   <title>Декоратор · Конструктор оформления</title>
-  <script src="app.js?v=20261216-home" defer></script>
+  <script src="app.js?v=20261216-guide" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="#home" aria-label="Декоратор, главная"><img src="assets/mark.png" alt="" width="34" height="34"><span>Декоратор</span></a>
-      <a class="button button-outline header-action" href="#contact">Связаться</a>
+      <button type="button" class="button button-outline header-action" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9l-4.5 1.4 1.4-4.3A8.5 8.5 0 1 1 20.5 11.5ZM8 11.5h8"/></svg>Связаться</button>
     </div>
   </header>
 
@@ -23,7 +23,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span> Студия оформления</p>
         <h1 id="hero-title">Декор, с которого<br>начинается <em>впечатление</em></h1>
-        <p class="lede">Соберите оформление для входа, витрины или фотозоны. Выберите композицию, примерьте палитру и сразу получите ориентир по стоимости.</p>
+        <p class="lede">Подберите декор для входа, витрины или фотозоны и оцените стоимость.</p>
         <div class="hero-actions"><a class="button button-primary" href="#builder">Собрать свой эскиз <span aria-hidden="true">↗</span></a></div>
         <div class="hero-foot"><span>50 готовых эскизов</span><span>Смета в BYN</span></div>
       </div>
@@ -32,10 +32,37 @@
       </figure>
     </section>
 
-    <div class="shell quick-links" data-screen="home">
-      <a href="#catalog" class="quick-link"><img src="assets/evergreen-1-0.jpg" width="510" height="310" alt=""><span><strong>Каталог эскизов</strong><small>Выбрать готовый вариант</small></span><span aria-hidden="true">↗</span></a>
-      <a href="#references" class="quick-link"><img src="assets/reference-facade.jpg" width="900" height="600" alt=""><span><strong>Фасады и фотозоны</strong><small>Собрать бриф по эскизу</small></span><span aria-hidden="true">↗</span></a>
-    </div>
+    <section class="shell home-guide" data-screen="home" aria-labelledby="home-guide-title">
+      <h2 id="home-guide-title">С чего начать</h2>
+      <div class="home-resources">
+        <a class="home-resource home-builder" href="#builder">
+          <h3>Конструктор <span aria-hidden="true">↗</span></h3>
+          <p>Выберите материалы, палитру и размеры, чтобы собрать эскиз и рассчитать стоимость.</p>
+        </a>
+        <a class="home-resource" href="#catalog">
+          <h3>Каталог <span aria-hidden="true">↗</span></h3>
+          <p>Посмотрите готовые эскизы и возьмите понравившийся за основу оформления.</p>
+        </a>
+        <a id="home-estimates" class="home-resource home-estimates" href="#saved">
+          <h3>Мои сметы <span aria-hidden="true">↗</span></h3>
+          <p id="home-estimate-empty">Сохраните расчёт из конструктора, чтобы вернуться к нему позже.</p>
+          <div id="home-estimate-latest" hidden>
+            <p>Последняя сохранённая</p>
+            <p id="home-estimate-name"></p>
+            <strong id="home-estimate-total"></strong>
+          </div>
+        </a>
+        <section class="home-resource home-knowledge" aria-labelledby="home-knowledge-title">
+          <h3 id="home-knowledge-title">База знаний</h3>
+          <p>Памятки перед заказом.</p>
+          <ul>
+            <li><a href="#guide-brief">Фото и размеры <span aria-hidden="true">↗</span></a></li>
+            <li><a href="#guide-estimate">Состав сметы <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+      <a href="#references" class="quick-link"><img src="assets/reference-facade.jpg" width="900" height="600" alt=""><span><strong>Фасады и фотозоны</strong><small>Выбрать эскиз и собрать бриф</small></span><span aria-hidden="true">↗</span></a>
+    </section>
 
     <section id="builder" data-screen="builder" class="section builder-section" aria-labelledby="builder-title">
       <div class="shell">
@@ -176,12 +203,12 @@
           </ol>
         </section>
         <div class="knowledge-articles">
-          <details class="panel" open>
+          <details id="guide-brief" class="panel" open>
             <summary>Фото и размеры для брифа</summary>
             <p>Сделайте общий снимок и несколько крупных планов. Покажите основание и поверхности, рядом с которыми будет декор. Для фотозоны пригодятся ширина, высота и доступная глубина. Для фасада — длина линии подсветки и размеры входа.</p>
             <p>Укажите адрес, дату открытия, время доступа, условия разгрузки и расположение питания. Приложите пример оформления и отметьте, какие элементы вам в нём нравятся.</p>
           </details>
-          <details class="panel" open>
+          <details id="guide-estimate" class="panel" open>
             <summary>Из чего складывается смета</summary>
             <p>Отдельно считайте обмер и эскиз, материалы и изготовление, отделку и реквизит, подсветку, упаковку и доставку, монтаж и демонтаж. Уточните, что покупают, что берут в аренду и что предоставляет площадка.</p>
             <p>Для каждой строки укажите единицу, количество и цену за единицу. Каркас удобно считать по модулям, печать по площади, свет по длине или комплектам, а работу и транспорт отдельными позициями.</p>
@@ -200,30 +227,26 @@
       </div>
     </section>
 
-    <section id="contact" data-screen="contact" class="section contact-section" aria-labelledby="contact-title">
-      <div class="shell contact-inner">
-        <div>
-          <h2 id="contact-title">Связаться с Машей</h2>
-          <p>Пришлите фото места, примерные размеры и желаемую дату. Если уже собрали бриф или выбрали эскиз, приложите его к сообщению.</p>
-        </div>
-        <div class="contact-actions">
-          <a id="contact-telegram" class="button button-primary" href="https://t.me/Maria_Solar" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
-          <a id="contact-whatsapp" class="button button-outline" href="https://wa.me/375333223581" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="#home"><img src="assets/mark.png" alt="" width="34" height="34"><span>Декоратор</span></a><a class="text-link" href="#builder">К конструктору <span aria-hidden="true">↑</span></a></div></footer>
 
   <nav class="app-nav" aria-label="Разделы Декоратора">
-    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-6.5 8.5 6.5v10H15v-6h-6v6H3.5z"/></svg><span>Главная</span></a>
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-6.5 8.5 6.5v10H15v-6h-6v6H3.5z"/></svg><span>Главное</span></a>
     <a href="#builder"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l12-12-4-4L4 16v4Zm10-14 4 4M4 12V5a1 1 0 0 1 1-1h7m0 16h7a1 1 0 0 0 1-1v-7"/></svg><span>Конструктор</span></a>
     <a href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Каталог</span></a>
     <a href="#saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.5H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-11Zm0 0v5h5M8.5 12h7m-7 4h7"/></svg><span>Мои сметы</span></a>
     <a href="#knowledge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5c-2.8-2.3-6.3-2.7-9-1.6v13.6c3.5-1.2 6.6-.6 9 1.5 2.4-2.1 5.5-2.7 9-1.5V4.9c-2.7-1.1-6.2-.7-9 1.6Zm0 0V20"/></svg><span>База знаний</span></a>
-    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9l-4.5 1.4 1.4-4.3A8.5 8.5 0 1 1 20.5 11.5ZM8 11.5h8"/></svg><span>Связаться</span></a>
   </nav>
+
+  <dialog id="contact" class="contact-dialog" aria-labelledby="contact-title">
+    <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть" autofocus>×</button></form>
+    <h2 id="contact-title">Связаться с Машей</h2>
+    <div class="contact-actions">
+      <a id="contact-telegram" class="button button-primary" href="https://t.me/Maria_Solar" target="_blank" rel="noopener noreferrer">Telegram <span aria-hidden="true">↗</span></a>
+      <a id="contact-whatsapp" class="button button-outline" href="https://wa.me/375333223581" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </dialog>
 
   <dialog id="order-dialog" aria-labelledby="order-title">
     <form method="dialog" class="dialog-close"><button type="submit" aria-label="Закрыть">×</button></form>
@@ -242,7 +265,7 @@
     <label class="field" for="order-note">Что добавить к заявке <span>необязательно</span><textarea id="order-note" maxlength="700" rows="3" placeholder="Например, город, дата монтажа и особенности входа"></textarea></label>
     <div class="estimate-actions"><button class="button button-primary" id="copy-order">Скопировать заявку</button><button class="button button-outline" id="save-order">Скачать TXT</button></div>
     <button class="button button-outline reference-cost" type="button" id="reference-cost" hidden>Шаблон сметы CSV</button>
-    <a class="text-link order-contact" id="order-contact" href="#contact">Связаться с Машей <span aria-hidden="true">↗</span></a>
+    <button class="text-link order-contact" id="order-contact" type="button" aria-haspopup="dialog" aria-controls="contact">Куда отправить заявку <span aria-hidden="true">↗</span></button>
     <p class="status" id="order-status" role="status"></p>
   </dialog>
   <noscript><p class="shell">Для конструктора и расчёта сметы включите JavaScript в браузере.</p></noscript>

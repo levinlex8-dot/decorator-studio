@@ -184,6 +184,21 @@ function savedEstimate(entry) {
   return { ...entry, preset, surface };
 }
 
+function renderHomeEstimate() {
+  let latest;
+  try {
+    latest = readEstimates().map(savedEstimate).find(Boolean);
+  } catch {
+    $("home-estimate-empty").textContent = "Смету можно собрать в конструкторе и скачать.";
+  }
+  $("home-estimate-empty").hidden = Boolean(latest);
+  $("home-estimate-latest").hidden = !latest;
+  if (latest) {
+    $("home-estimate-name").textContent = latest.preset.title;
+    $("home-estimate-total").textContent = money(latest.total);
+  }
+}
+
 function renderSavedEstimates() {
   const list = $("saved-list");
   const status = $("saved-status");
@@ -457,7 +472,18 @@ $("copy-order").addEventListener("click", async () => {
   }
 });
 $("save-order").addEventListener("click", () => download("Декоратор — заявка.txt", orderText(), "text/plain;charset=utf-8"));
-$("order-contact").addEventListener("click", () => $("order-dialog").close());
+
+const contactDialog = $("contact");
+$("open-contact").addEventListener("click", () => contactDialog.showModal());
+$("order-contact").addEventListener("click", () => {
+  $("order-dialog").close();
+  contactDialog.showModal();
+});
+contactDialog.addEventListener("click", event => {
+  if (event.target !== contactDialog) return;
+  const { top, right, bottom, left } = contactDialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) contactDialog.close();
+});
 
 renderControls();
 renderPreview(selected());
@@ -465,9 +491,14 @@ renderCatalog();
 
 const navigation = document.querySelectorAll(".app-nav a");
 const screens = document.querySelectorAll("[data-screen]");
-const routes = { home: "home", builder: "builder", estimate: "builder", catalog: "catalog", references: "catalog", saved: "saved", knowledge: "knowledge", contact: "contact" };
+const routes = {
+  home: "home", builder: "builder", estimate: "builder", catalog: "catalog", references: "catalog",
+  saved: "saved", knowledge: "knowledge", "guide-brief": "knowledge", "guide-estimate": "knowledge",
+};
 
 function showScreen() {
+  const oldContactLink = location.hash === "#contact";
+  if (oldContactLink) history.replaceState(history.state, "", "#home");
   const anchor = location.hash.slice(1);
   const screen = Object.hasOwn(routes, anchor) ? routes[anchor] : "home";
   for (const section of screens) section.hidden = section.dataset.screen !== screen;
@@ -476,21 +507,27 @@ function showScreen() {
     else tab.removeAttribute("aria-current");
   }
   if (screen === "saved") renderSavedEstimates();
-  if (anchor === "references" || (anchor === "estimate" && !$("estimate").hidden)) {
-    $(anchor).scrollIntoView({ behavior: "instant", block: "start" });
+  if (screen === "home") renderHomeEstimate();
+  const target = $(anchor === "estimate" && $("estimate").hidden ? "builder" : anchor);
+  const article = target?.matches(".knowledge-articles details");
+  if (article) target.open = true;
+  if (article || anchor === "references" || target?.id === "estimate") {
+    target.scrollIntoView({ behavior: "instant", block: "start" });
   } else {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
-  const target = $(anchor === "estimate" && $("estimate").hidden ? "builder" : anchor);
-  const heading = target && $(target.getAttribute("aria-labelledby"));
+  const heading = article ? target.querySelector("summary") : target && $(target.getAttribute("aria-labelledby"));
   if (heading) {
-    heading.tabIndex = -1;
+    if (!article) heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
   }
+  if (oldContactLink && !contactDialog.open) contactDialog.showModal();
 }
 
 window.addEventListener("hashchange", showScreen);
 window.addEventListener("storage", event => {
-  if ((event.key === savedKey || event.key === null) && !$("saved").hidden) renderSavedEstimates();
+  if (event.key !== savedKey && event.key !== null) return;
+  if (!$("saved").hidden) renderSavedEstimates();
+  if (!$("home").hidden) renderHomeEstimate();
 });
 showScreen();
