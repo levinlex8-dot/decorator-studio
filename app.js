@@ -510,7 +510,11 @@ function showScreen() {
   if (screen === "home") renderHomeEstimate();
   const target = $(anchor === "estimate" && $("estimate").hidden ? "builder" : anchor);
   const article = target?.matches(".knowledge-articles details");
-  if (article) target.open = true;
+  if (screen === "knowledge") {
+    for (const guide of $("knowledge").querySelectorAll(".knowledge-articles details")) {
+      guide.open = guide === target;
+    }
+  }
   if (article || anchor === "references" || target?.id === "estimate") {
     target.scrollIntoView({ behavior: "instant", block: "start" });
   } else {
