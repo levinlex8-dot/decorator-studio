@@ -16,7 +16,7 @@
   scroll-behavior: smooth;
 }
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+body { margin: 0; padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 a { color: inherit; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
@@ -26,6 +26,7 @@ img { display: block; max-width: 100%; }
 .site-header { position: sticky; top: 0; z-index: 4; padding-top: env(safe-area-inset-top, 0px); background: var(--paper); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: var(--header-height); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font: 26px/1 var(--serif); }
+.brand img { border-radius: 20%; }
 .text-link:hover { color: var(--rose); }
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 12px; min-height: 47px; padding: 11px 20px; border: 1px solid transparent; border-radius: 6px; font-size: 14px; font-weight: 650; color: inherit; background: transparent; text-decoration: none; text-align: center; }
 .button-primary { color: #fff; background: var(--rose); }
@@ -162,6 +163,12 @@ legend { margin-bottom: 10px; }
 .order-contact { display: flex; width: fit-content; margin-top: 16px; padding: 0; border: 0; background: transparent; text-decoration: underline; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; padding-block: 23px; }
+.install-help { max-width: 470px; font-size: 14px; }
+.install-help summary { color: var(--green); font-weight: 650; cursor: pointer; }
+.install-help p { margin: 7px 0 0; line-height: 1.5; }
+@media (display-mode: standalone) {
+  .install-help { display: none; }
+}
 dialog { background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; width: min(540px, calc(100% - 30px)); padding: 29px; }
 dialog::backdrop { background: #231c19a5; }
 dialog h2 { font-size: 39px; }
@@ -228,7 +235,7 @@ main { min-height: calc(100vh - 164px); }
   .saved-actions .button { flex: 1; padding-inline: 10px; }
 }
 @media (max-width: 900px) {
-  .app-nav { gap: 0; padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px)); border-radius: 17px 17px 0 0; }
+  .app-nav { gap: 0; padding-block: 5px calc(5px + env(safe-area-inset-bottom, 0px)); padding-inline: max(4px, env(safe-area-inset-left, 0px)) max(4px, env(safe-area-inset-right, 0px)); border-radius: 17px 17px 0 0; }
   .app-nav a { grid-template-rows: 24px minmax(2.2em, auto); min-height: 57px; padding-inline: 1px; font-size: clamp(9px, 2.65vw, 12px); line-height: 1.1; letter-spacing: -.025em; }
   .nav-label { align-self: start; text-wrap: balance; }
 }

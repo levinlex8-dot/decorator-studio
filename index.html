@@ -3,17 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f1e7">
+  <meta name="theme-color" content="#f7f3eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Декоратор">
   <meta name="description" content="Выберите готовый эскиз декора, настройте размеры и скачайте предварительную смету.">
-  <link rel="icon" href="assets/mark.png">
-  <link rel="stylesheet" href="styles.css?v=20261216-catalog">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/mark.png?v=clover">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icon-180.png">
+  <link rel="stylesheet" href="styles.css?v=20261216-install">
   <title>Декоратор · Конструктор оформления</title>
   <script src="app.js?v=20261216-guides" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="#home" aria-label="Декоратор, главная"><img src="assets/mark.png" alt="" width="34" height="34"><span>Декоратор</span></a>
+      <a class="brand" href="#home" aria-label="Декоратор, главная"><img src="assets/mark.png?v=clover" alt="" width="34" height="34"><span>Декоратор</span></a>
       <button type="button" class="button button-outline header-action" id="open-contact" aria-haspopup="dialog" aria-controls="contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.8-.3-4-.9l-4.5 1.4 1.4-4.3A8.5 8.5 0 1 1 20.5 11.5ZM8 11.5h8"/></svg>Связаться</button>
     </div>
   </header>
@@ -229,7 +233,18 @@
 
   </main>
 
-  <footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="#home"><img src="assets/mark.png" alt="" width="34" height="34"><span>Декоратор</span></a><a class="text-link" href="#builder">К конструктору <span aria-hidden="true">↑</span></a></div></footer>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="#home"><img src="assets/mark.png?v=clover" alt="" width="34" height="34"><span>Декоратор</span></a>
+      <a class="text-link" href="#builder">К конструктору <span aria-hidden="true">↑</span></a>
+      <details class="install-help">
+        <summary>Как установить на телефон</summary>
+        <p><strong>iPhone.</strong> Откройте сайт в Safari. В меню «Поделиться» выберите «На экран “Домой”», включите «Открыть как веб‑приложение» и нажмите «Добавить».</p>
+        <p><strong>Android.</strong> Откройте сайт в Chrome. В меню ⋮ выберите «Установить и создать ярлык», затем «Установить».</p>
+        <p>После установки открывайте «Декоратор» с главного экрана телефона.</p>
+      </details>
+    </div>
+  </footer>
 
   <nav class="app-nav" aria-label="Разделы Декоратора">
     <a href="#home"><span class="nav-emoji" aria-hidden="true">🏡</span><span class="nav-label">Главное</span></a>
