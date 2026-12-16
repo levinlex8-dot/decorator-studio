@@ -465,14 +465,14 @@ renderCatalog();
 
 const navigation = document.querySelectorAll(".app-nav a");
 const screens = document.querySelectorAll("[data-screen]");
-const routes = { builder: "builder", estimate: "builder", catalog: "catalog", references: "catalog", saved: "saved", knowledge: "knowledge", contact: "contact" };
+const routes = { home: "home", builder: "builder", estimate: "builder", catalog: "catalog", references: "catalog", saved: "saved", knowledge: "knowledge", contact: "contact" };
 
 function showScreen() {
   const anchor = location.hash.slice(1);
   const screen = Object.hasOwn(routes, anchor) ? routes[anchor] : "home";
   for (const section of screens) section.hidden = section.dataset.screen !== screen;
   for (const tab of navigation) {
-    if (tab.hash === "#" + (screen === "home" ? "builder" : screen)) tab.setAttribute("aria-current", "page");
+    if (tab.hash === "#" + screen) tab.setAttribute("aria-current", "page");
     else tab.removeAttribute("aria-current");
   }
   if (screen === "saved") renderSavedEstimates();
