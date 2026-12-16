@@ -9,7 +9,7 @@ const families = [
 ];
 
 const accents = [
-  { name: "Лаконично", line: "", count: 0, rate: 0 },
+  { name: "Без акцентов", line: "", count: 0, rate: 0 },
   { name: "Солнце и месяц", line: "Солнце и месяц", count: 1, rate: 210 },
   { name: "Звёзды", line: "Декоративные звёзды", count: 4, rate: 39 },
   { name: "Ленты и бант", line: "Ленты и бант", count: 1, rate: 150 },
@@ -25,7 +25,7 @@ const surfaces = {
 const presets = families.flatMap((family) => accents.flatMap((accent, index) =>
   family.colors.map(([palette, swatch], color) => ({
     id: family.id + "-" + index + "-" + color, family, accent, palette, swatch, color, index,
-    title: index === 0 ? family.name + " · лаконично" : family.name + " · " + accent.name.toLowerCase(),
+    title: index === 0 ? family.name : family.name + " · " + accent.name.toLowerCase(),
     image: "assets/" + family.id + "-" + index + "-" + color + ".jpg",
   }))
 ));
