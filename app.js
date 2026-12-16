@@ -104,6 +104,7 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   renderPreview(selected());
   $("config-status").textContent = "Готовый эскиз выбран из каталога.";
+  $("preview").scrollIntoView({ block: "nearest" });
 });
 
 function getConfiguration() {
@@ -139,7 +140,13 @@ function estimateLabel(data) {
 function showEstimate() {
   const config = getConfiguration();
   if (!config) return;
-  const data = state.estimate = calculate(config);
+  renderEstimate(calculate(config));
+  $("config-status").textContent = "Смета собрана.";
+  $("estimate").scrollIntoView({ block: "nearest" });
+}
+
+function renderEstimate(data) {
+  state.estimate = data;
   renderPreview(data.preset);
   $("estimate-total").textContent = money(data.total);
   $("estimate-context").textContent = data.preset.title + " · " + data.preset.palette + " · " + estimateLabel(data);
@@ -157,11 +164,117 @@ function showEstimate() {
   });
   $("estimate-lines").replaceChildren(...items);
   $("estimate").hidden = false;
-  $("config-status").textContent = "Смета собрана.";
-  $("estimate").scrollIntoView({ block: "nearest" });
+  $("save-status").hidden = true;
 }
 
 $("estimate-button").addEventListener("click", showEstimate);
+
+const savedKey = "decorator.estimates.v1";
+
+function readEstimates() {
+  const entries = JSON.parse(localStorage.getItem(savedKey) || "[]");
+  return Array.isArray(entries) ? entries : [];
+}
+
+function savedEstimate(entry) {
+  const preset = presets.find(item => item.id === entry?.presetId);
+  const surface = Object.hasOwn(surfaces, entry?.surfaceId) && surfaces[entry.surfaceId];
+  if (!preset || !surface || !Number.isFinite(entry.width) || !Number.isFinite(entry.height)
+    || !Number.isFinite(entry.total) || !Array.isArray(entry.rows)) return null;
+  return { ...entry, preset, surface };
+}
+
+function renderSavedEstimates() {
+  const list = $("saved-list");
+  const status = $("saved-status");
+  list.replaceChildren();
+  status.textContent = "";
+  try {
+    const entries = readEstimates().map(savedEstimate).filter(Boolean);
+    $("saved-empty").hidden = entries.length > 0;
+    for (const data of entries) {
+      const card = document.createElement("li");
+      card.className = "panel saved-card";
+      const image = document.createElement("img");
+      image.src = data.preset.image;
+      image.alt = "";
+      image.loading = "lazy";
+      const description = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = data.preset.title;
+      const details = document.createElement("p");
+      details.textContent = estimateLabel(data) + " · " + data.preset.palette;
+      const total = document.createElement("strong");
+      total.textContent = money(data.total);
+      description.append(title, details, total);
+      const actions = document.createElement("div");
+      actions.className = "saved-actions";
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "button button-primary";
+      open.textContent = "Открыть смету";
+      open.addEventListener("click", () => openSavedEstimate(data));
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button button-outline";
+      remove.textContent = "Удалить";
+      remove.setAttribute("aria-label", "Удалить смету «" + data.preset.title + "»");
+      remove.addEventListener("click", () => {
+        if (!window.confirm("Удалить сохранённую смету «" + data.preset.title + "»?")) return;
+        try {
+          localStorage.setItem(savedKey, JSON.stringify(readEstimates().filter(item => item.id !== data.id)));
+          renderSavedEstimates();
+          $("saved-title").focus({ preventScroll: true });
+          status.textContent = "Смета удалена.";
+        } catch {
+          status.textContent = "Не удалось удалить смету. Попробуйте ещё раз.";
+        }
+      });
+      actions.append(open, remove);
+      card.append(image, description, actions);
+      list.append(card);
+    }
+  } catch {
+    $("saved-empty").hidden = true;
+    status.textContent = "Хранилище браузера недоступно. Смету можно скачать из конструктора.";
+  }
+}
+
+function openSavedEstimate(data) {
+  Object.assign(state, { family: data.preset.family.id, accent: data.preset.index, color: data.preset.color });
+  $("surface").value = data.surfaceId;
+  $("width").value = data.width;
+  $("height").value = data.height;
+  $("installation").checked = data.installation;
+  $("delivery").checked = data.delivery;
+  renderControls();
+  renderEstimate(data);
+  $("config-status").textContent = "Открыта сохранённая смета.";
+  location.hash = "estimate";
+}
+
+$("save-estimate").addEventListener("click", () => {
+  const data = state.estimate;
+  if (!data) return;
+  const status = $("save-status");
+  status.hidden = false;
+  const entry = {
+    presetId: data.preset.id, surfaceId: $("surface").value, width: data.width, height: data.height,
+    installation: data.installation, delivery: data.delivery, rows: data.rows, total: data.total,
+  };
+  try {
+    const entries = readEstimates();
+    const existing = entries.some(({ id, ...saved }) => JSON.stringify(saved) === JSON.stringify(entry));
+    if (!existing) localStorage.setItem(savedKey, JSON.stringify([{ ...entry, id: crypto.randomUUID() }, ...entries]));
+    const link = document.createElement("a");
+    link.href = "#saved";
+    link.className = "text-link";
+    link.textContent = "Открыть «Мои сметы»";
+    status.replaceChildren(existing ? "Смета уже сохранена. " : "Смета сохранена. ", link);
+  } catch {
+    status.textContent = "Не удалось сохранить в браузере. Скачайте смету в CSV или PDF.";
+  }
+});
 
 function renderCatalog() {
   const list = state.filter === "all" ? presets : presets.filter(p => p.family.id === state.filter);
@@ -349,3 +462,35 @@ $("order-contact").addEventListener("click", () => $("order-dialog").close());
 renderControls();
 renderPreview(selected());
 renderCatalog();
+
+const navigation = document.querySelectorAll(".app-nav a");
+const screens = document.querySelectorAll("[data-screen]");
+const routes = { builder: "builder", estimate: "builder", catalog: "catalog", references: "catalog", saved: "saved", knowledge: "knowledge", contact: "contact" };
+
+function showScreen() {
+  const anchor = location.hash.slice(1);
+  const screen = Object.hasOwn(routes, anchor) ? routes[anchor] : "home";
+  for (const section of screens) section.hidden = section.dataset.screen !== screen;
+  for (const tab of navigation) {
+    if (tab.hash === "#" + (screen === "home" ? "builder" : screen)) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  }
+  if (screen === "saved") renderSavedEstimates();
+  if (anchor === "references" || (anchor === "estimate" && !$("estimate").hidden)) {
+    $(anchor).scrollIntoView({ behavior: "instant", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  const target = $(anchor === "estimate" && $("estimate").hidden ? "builder" : anchor);
+  const heading = target && $(target.getAttribute("aria-labelledby"));
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+}
+
+window.addEventListener("hashchange", showScreen);
+window.addEventListener("storage", event => {
+  if ((event.key === savedKey || event.key === null) && !$("saved").hidden) renderSavedEstimates();
+});
+showScreen();
