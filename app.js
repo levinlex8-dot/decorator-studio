@@ -236,7 +236,7 @@ $("csv").addEventListener("click", () => {
     ["Декоратор", "Предварительная смета"], ["Эскиз", data.preset.title], ["Палитра", data.preset.palette],
     ["Размеры", estimateLabel(data)], ["Позиция", "Объём / пояснение", "Сумма, BYN"],
     ...data.rows.map(item => [item.name, item.detail, item.cost]), ["Итого", "", data.total],
-    ["Примечание", "Демонстрационные ставки. Цена уточняется после обмера."],
+    ["Примечание", "Предварительная оценка. Итоговая стоимость зависит от размеров, материалов и условий выезда."],
   ];
   download("Декоратор — смета.csv", "\ufeff" + rows.map(row => row.map(csvCell).join(";")).join("\r\n"), "text/csv;charset=utf-8");
 });

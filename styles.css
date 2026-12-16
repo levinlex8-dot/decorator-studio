@@ -128,7 +128,6 @@ legend { margin-bottom: 10px; }
 .order-contact { display: flex; width: fit-content; margin-top: 16px; }
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; padding-block: 23px; }
-.footer-inner p { margin: 0; font-size: 13px; }
 dialog { background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; width: min(540px, calc(100% - 30px)); padding: 29px; }
 dialog::backdrop { background: #231c19a5; }
 dialog h2 { font-size: 39px; }
