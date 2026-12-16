@@ -241,12 +241,88 @@ $("csv").addEventListener("click", () => {
   download("Декоратор — смета.csv", "\ufeff" + rows.map(row => row.map(csvCell).join(";")).join("\r\n"), "text/csv;charset=utf-8");
 });
 $("print").addEventListener("click", () => window.print());
-$("order").addEventListener("click", () => {
-  if (!state.estimate) return;
+const referenceCosts = {
+  facade: [
+    ["Контурная подсветка", "пог. м", "Уточнить длину по карнизу и линии крепления"],
+    ["Декор входа", "комплект", "Оформление проёма и напольные композиции"],
+    ["Крепёж и доступ", "комплект", "Уточнить поверхность и оборудование для доступа"],
+  ],
+  pavilion: [
+    ["Подиум и каркас", "модуль", "Количество секций и габариты для перевозки"],
+    ["Фон и облицовка", "м²", "Печать, отделка и видимые стороны"],
+    ["Подсветка", "комплект", "Контур, фон и отдельные световые акценты"],
+    ["Реквизит", "комплект", "Согласовать аренду либо изготовление"],
+    ["Предсборка в мастерской", "услуга", "Проверка стыков и светового комплекта"],
+  ],
+  portrait: [
+    ["Каркас и декоративная панель", "комплект", "Уточнить габариты проёма, панелей и опор"],
+    ["Фон и текстиль", "комплект", "Материал, цвет, крепление и обработка"],
+    ["Контурная подсветка", "комплект", "Световой контур и питание"],
+    ["Напольный декор и реквизит", "комплект", "Перечень и условия аренды"],
+  ],
+};
+let referenceProject = null;
+
+function openOrder(project = null) {
+  referenceProject = project;
+  $("reference-fields").hidden = !project;
+  $("reference-cost").hidden = !project;
+  $("reference-selected").textContent = project?.title ?? "";
   $("order-status").textContent = "";
   $("order-dialog").showModal();
+}
+
+$("order").addEventListener("click", () => {
+  if (state.estimate) openOrder();
 });
+
+$("references").addEventListener("click", event => {
+  const button = event.target.closest("button[data-reference]");
+  if (!button) return;
+  openOrder({ id: button.dataset.reference, title: button.closest("article").querySelector("h3").textContent });
+});
+
+function referenceEstimateItems(project) {
+  return [
+    ["Обмер и согласование эскиза", "услуга", "Уточнить объём работ и выезд на площадку"],
+    ...referenceCosts[project.id],
+    ["Упаковка и доставка", "рейс", "Указать транспорт, адрес, разгрузку и количество рейсов"],
+    ["Монтаж и проверка", "услуга", "Время доступа, состав команды, проверка площадки"],
+    ["Демонтаж и вывоз", "услуга", "Указать дату, обратный выезд и получателя комплекта"],
+  ];
+}
+
+$("reference-cost").addEventListener("click", () => {
+  if (!referenceProject) return;
+  const rows = [
+    ["Декоратор", "Шаблон сметы"],
+    ["Концепция", referenceProject.title],
+    ["Позиция", "Ед.", "Количество", "Цена за единицу, BYN", "Сумма, BYN", "Что уточнить"],
+    ...referenceEstimateItems(referenceProject).map(([name, unit, detail]) => [name, unit, "", "", "", detail]),
+    ["Итого", "", "", "", "", "Заполняется после обмера и согласования работ"],
+  ];
+  download("Декоратор — смета — " + referenceProject.title + ".csv", "\ufeff" + rows.map(row => row.map(csvCell).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+});
+
 function orderText() {
+  const note = $("order-note").value.trim();
+  if (referenceProject) {
+    const lines = ["Бриф на оформление", "Концепция: " + referenceProject.title];
+    [
+      ["reference-place", "Город и площадка"],
+      ["reference-size", "Размеры и фото"],
+      ["reference-access", "Доступ и условия площадки"],
+      ["reference-date", "Желаемая дата"],
+      ["reference-budget", "Ориентир по бюджету"],
+    ].forEach(([id, label]) => {
+      const value = $(id).value.trim();
+      if (value) lines.push(label + ": " + value);
+    });
+    if (note) lines.push("Примечание: " + note);
+    lines.push("", "Позиции для сметы:", ...referenceEstimateItems(referenceProject).map(([name]) => "— " + name));
+    lines.push("Стоимость: индивидуальный расчёт после уточнения площадки.");
+    return lines.join("\n");
+  }
   const data = state.estimate;
   if (!data) return "";
   const lines = [
@@ -256,7 +332,6 @@ function orderText() {
     "Состав: " + data.rows.map(item => item.name).join(", "),
     "Предварительная смета: " + money(data.total),
   ];
-  const note = $("order-note").value.trim();
   if (note) lines.push("Примечание: " + note);
   return lines.join("\n");
 }
@@ -269,6 +344,7 @@ $("copy-order").addEventListener("click", async () => {
   }
 });
 $("save-order").addEventListener("click", () => download("Декоратор — заявка.txt", orderText(), "text/plain;charset=utf-8"));
+$("order-contact").addEventListener("click", () => $("order-dialog").close());
 
 renderControls();
 renderPreview(selected());
