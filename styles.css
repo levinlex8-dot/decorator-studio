@@ -107,15 +107,17 @@ legend { margin-bottom: 10px; }
 .reference-card p:not(.eyebrow) { color: var(--muted); font-size: 14px; line-height: 1.5; }
 .reference-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; }
 .reference-guide { margin: 19px 0 0; }
-.knowledge-lead { padding: clamp(16px, 3vw, 29px); }
-.project-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px 26px; padding-left: 20px; margin: 16px 0 0; }
-.project-steps li { padding-left: 4px; font-size: 14px; line-height: 1.55; }
+.knowledge-lead { padding: clamp(20px, 3.4vw, 36px); }
+.project-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 34px; row-gap: 18px; padding-left: 20px; margin: 19px 0 0; }
+.project-steps li { padding-left: 4px; font-size: 14px; line-height: 1.6; }
 .project-steps li::marker { color: var(--rose-dark); font-weight: 750; }
-.project-steps li span { display: block; color: var(--muted); }
-.knowledge-articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; margin-top: 13px; }
-.knowledge-articles details { padding: 15px 20px; }
-.knowledge-articles summary { color: var(--green); font-weight: 680; cursor: pointer; }
-.knowledge-articles p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 0; }
+.project-steps li strong, .project-steps li span { display: block; }
+.project-steps li span { margin-top: 3px; color: var(--muted); }
+.knowledge-articles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 13px; margin-top: 14px; }
+.knowledge-articles details { padding: clamp(16px, 2.4vw, 23px); }
+.knowledge-articles summary { color: var(--green); font-weight: 730; font-size: 16px; line-height: 1.4; cursor: pointer; }
+.knowledge-articles summary:hover { color: var(--rose-dark); }
+.knowledge-articles p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 13px 0 0; }
 .reference-selected { color: var(--green); font-weight: 700; }
 .reference-cost { margin-top: 8px; }
 .hero-contact { display: none; }
@@ -138,6 +140,7 @@ dialog .field > span { color: var(--muted); font-weight: 400; }
   .shell { width: calc(100% - 48px); }
   .hero { gap: 28px; }
   h1 { font-size: clamp(44px, 6vw, 62px); }
+  .project-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 730px) {
   .shell { width: calc(100% - 32px); }
